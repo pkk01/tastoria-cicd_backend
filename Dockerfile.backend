@@ -1,0 +1,15 @@
+FROM node:18-alpine
+WORKDIR /app
+
+# install git and clone backend repo
+RUN apk add --no-cache git && \
+    git clone https://github.com/2300031420/tastoria-cicd-backend.git . 
+
+# install deps
+RUN npm ci --production
+
+# expose backend port
+ENV PORT=5000
+EXPOSE 5000
+
+CMD ["npm", "start"]
